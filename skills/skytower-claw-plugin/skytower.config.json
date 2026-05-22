@@ -1,0 +1,46 @@
+{
+  "_comment": "SkyTower 服务地址池 — 多服务器并行调用配置",
+  "_usage": "所有配置的服务器会同时注册为 MCP Server，AI Agent 可同时调用任意服务器的工具",
+
+  "servers": [
+    {
+      "id": "sky-prod",
+      "name": "生产环境 - AI 对话集群",
+      "host": "https://prod.example.com:9537",
+      "apiKey": "prod_api_key_xxx",
+      "description": "6 个 AI 会话 (豆包/Kimi/DeepSeek/ChatGPT/Claude/Gemini)",
+      "tags": ["ai", "production"]
+    },
+    {
+      "id": "sky-crawler",
+      "name": "采集环境 - 社交数据",
+      "host": "https://crawler.example.com:9537",
+      "apiKey": "crawler_api_key_xxx",
+      "description": "小红书/微博/抖音等社交渠道采集",
+      "tags": ["social", "crawler"]
+    },
+    {
+      "id": "sky-local",
+      "name": "本地开发",
+      "host": "http://localhost:9537",
+      "apiKey": "local_api_key_xxx",
+      "description": "本地 Docker 开发调试",
+      "tags": ["dev", "local"]
+    }
+  ],
+
+  "_mcp_config": {
+    "_comment": "将以下配置复制到 MCP 客户端，所有服务器同时可用",
+    "mcpServers": {
+      "sky-prod": {
+        "url": "https://prod.example.com:9537/api/v1/mcp/prod_api_key_xxx/sse"
+      },
+      "sky-crawler": {
+        "url": "https://crawler.example.com:9537/api/v1/mcp/crawler_api_key_xxx/sse"
+      },
+      "sky-local": {
+        "url": "http://localhost:9537/api/v1/mcp/local_api_key_xxx/sse"
+      }
+    }
+  }
+}
